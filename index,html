@@ -1,0 +1,75 @@
+# Create a self-contained HTML file with your bullet points on top and the two images below.
+# The images are embedded as Base64 (no external hosting required).
+import base64, pathlib
+
+img1_path = pathlib.Path('/mnt/data/Screenshot 2025-08-26 at 2.43.22 PM.png')
+img2_path = pathlib.Path('/mnt/data/Screenshot 2025-08-26 at 2.45.13 PM.png')
+
+def to_data_url(p: pathlib.Path) -> str:
+    b64 = base64.b64encode(p.read_bytes()).decode('ascii')
+    return f"data:image/png;base64,{b64}"
+
+img1 = to_data_url(img1_path)
+img2 = to_data_url(img2_path)
+
+html = f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Passport Photo Guidelines</title>
+<style>
+  :root {{ --bg:#f8fafc; --card:#ffffff; --text:#0f172a; --muted:#475569; --accent:#2563eb; }}
+  html,body {{ margin:0; padding:0; background:var(--bg); color:var(--text); font:16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji'; }}
+  .wrap {{ max-width:960px; margin:0 auto; padding:24px; }}
+  h1 {{ font-size:1.5rem; margin:0 0 12px; }}
+  .note {{ color:var(--muted); margin-bottom:18px; }}
+  ul {{ background:var(--card); padding:16px 20px; border-radius:14px; box-shadow:0 2px 10px rgba(0,0,0,.05); }}
+  li+li {{ margin-top:6px; }}
+  .callout {{ margin:16px 0 24px; padding:12px 14px; background:#fff7ed; border-left:4px solid #ea580c; border-radius:10px; font-weight:600; }}
+  .grid {{ display:grid; gap:16px; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); }}
+  .imgcard {{ background:var(--card); border-radius:14px; padding:10px; box-shadow:0 2px 10px rgba(0,0,0,.06); }}
+  .imgcard img {{ width:100%; height:auto; display:block; border-radius:10px; }}
+  footer {{ margin-top:28px; color:var(--muted); font-size:.9rem; }}
+  a {{ color:var(--accent); }}
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Photo Requirements</h1>
+   
+      <li><strong>Size:</strong> 35 × 45 mm</li>
+      <li><strong>Face height:</strong> 70–80% of photo (32–36 mm)</li>
+      <li><strong>Orientation:</strong> Head straight, centered, no tilt</li>
+      <li><strong>Expression:</strong> Neutral (no smiling), mouth closed, eyes open</li>
+      <li><strong>Background:</strong> Plain, light-colored, no shadows</li>
+      <li><strong>Lighting:</strong> Even, no glare or shadows on face</li>
+      <li><strong>Glasses:</strong> Clear lenses only, thin frames, eyes fully visible, no reflections</li>
+      <li><strong>Head coverings:</strong> Allowed only for religious/medical reasons, must not obscure face</li>
+      <li><strong>Quality:</strong> Sharp, high-resolution, in color, no retouching</li>
+      <li><strong>Validity:</strong> Taken within last 6 months</li>
+    </ul>
+    <div class="callout">👉 No smiling is allowed — the expression must remain neutral.</div>
+
+    <div class="grid">
+      <div class="imgcard">
+        <img src="{img1}" alt="Examples showing tinted lenses, flash reflections, covered face, shadows, and correct orientation">
+      </div>
+      <div class="imgcard">
+        <img src="{img2}" alt="ISO/ICAO measurements: face height 32–36 mm, eye range, nose position guides">
+      </div>
+    </div>
+
+    <footer>
+      <p>Tip: You can upload this HTML file to any host (GitHub Pages, Netlify, or your website) and share its URL.</p>
+    </footer>
+  </div>
+</body>
+</html>
+"""
+
+out_path = "/mnt/data/passport_photo_guidelines.html"
+with open(out_path, "w", encoding="utf-8") as f:
+    f.write(html)
+
+out_path
